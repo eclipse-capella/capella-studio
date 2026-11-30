@@ -38,9 +38,27 @@ spec:
 			steps {
 				withEnv(['MAVEN_OPTS=-Xmx3g']) {
 					script {		
-						sh "mvn clean install -P full -P sign -P product -e "
+						def sign = github.isPullRequest() ? '' : '-Psign'
+						sh "mvn clean install -P full -P product ${sign} -e"
 					}
 				}				
+			}
+		}
+		stage('Notarize macOS products') {
+			when {
+				expression { !github.isPullRequest() }
+			}
+			options {
+				timeout(time: 90, unit: 'MINUTES')
+			}
+			steps {
+				macOsNotarizer(
+					"${WORKSPACE}/releng/plugins/org.polarsys.capella.studio.releng.product/target/products",
+					[
+						'capella-studio-*-macosx.cocoa.x86_64.dmg',
+						'capella-studio-*-macosx.cocoa.aarch64.dmg'
+					]
+				)
 			}
 		}
 		stage('Archive artifacts') {
@@ -68,7 +86,9 @@ spec:
 						sh "echo 'deploy product'"
 						sh "ssh genie.capella@projects-storage.eclipse.org rm -rf ${DEST_PRODUCT_DIR}"
 						sh "ssh genie.capella@projects-storage.eclipse.org mkdir -p ${DEST_PRODUCT_DIR}"
-						sh "scp -r releng/plugins/org.polarsys.capella.studio.releng.product/target/products/*.zip releng/plugins/org.polarsys.capella.studio.releng.product/target/products/*.tar.gz genie.capella@projects-storage.eclipse.org:${DEST_PRODUCT_DIR}"
+						def productsDirectory = 'releng/plugins/org.polarsys.capella.studio.releng.product/target/products'
+						def macOsPattern = github.isPullRequest() ? '*-macosx.*.tar.gz' : '*-macosx.*.dmg'
+						sh "scp ${productsDirectory}/*.zip ${productsDirectory}/*-linux.*.tar.gz ${productsDirectory}/${macOsPattern} genie.capella@projects-storage.eclipse.org:${DEST_PRODUCT_DIR}"
 					}
 				}
 			}
