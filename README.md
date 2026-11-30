@@ -27,7 +27,10 @@ The resulting archives are in `releng/plugins/org.polarsys.capella.studio.releng
 - macOS x86_64 and aarch64: `.tar.gz`
 - Windows x86_64: `.zip`
 
-Product copy and publishing commands must include both `*.zip` and `*.tar.gz`.
+Jenkins branch builds publish signed and notarized macOS `.dmg` images for
+x86_64 and aarch64; PR and local unsigned builds keep `.tar.gz`.
+The Jenkins job must implicitly load the same shared pipeline library as Capella
+and have access to Eclipse CBI services.
 
 After installation, run RCPTT tests on a host with a graphical display (Jenkins uses Xvnc):
 
