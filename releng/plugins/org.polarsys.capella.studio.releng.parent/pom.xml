@@ -39,7 +39,7 @@
 		<tycho-extras-version>5.0.4</tycho-extras-version>
 		<cbi-version>1.5.4</cbi-version>
 		<platform-version-name>2025-09</platform-version-name>
-		<calversion>2026.11.0</calversion>
+		<calversion>2026.12.0</calversion>
 		<tycho.scmUrl>scm:git:https://github.com/eclipse-capella/capella-studio</tycho.scmUrl>
 		<maven.compiler.source>17</maven.compiler.source>
 		<maven.compiler.target>17</maven.compiler.target>
