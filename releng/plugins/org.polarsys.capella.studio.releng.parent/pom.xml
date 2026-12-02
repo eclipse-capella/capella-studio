@@ -48,6 +48,7 @@
 		<testFiltreClass>**/AllTests.java</testFiltreClass>
 		<coverage.skip>false</coverage.skip>
 
+		<sonar-version>5.9.0.7382</sonar-version>
 		<sonar.jacoco.release>0.8.15</sonar.jacoco.release>
 		
 		<rcptt-maven-version>2.8.2</rcptt-maven-version>
@@ -162,6 +163,11 @@
 	<build>
 		<sourceDirectory>src</sourceDirectory>
 		<plugins>
+			<plugin>
+				<groupId>org.sonarsource.scanner.maven</groupId>
+				<artifactId>sonar-maven-plugin</artifactId>
+				<version>${sonar-version}</version>
+			</plugin>
 			<plugin>
 				<groupId>org.eclipse.tycho</groupId>
 				<artifactId>tycho-maven-plugin</artifactId>
