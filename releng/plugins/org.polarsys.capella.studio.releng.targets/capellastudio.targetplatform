@@ -183,7 +183,7 @@ location capella-tests "https://download.eclipse.org/capella/core/updates/releas
 	org.polarsys.capella.test.feature.feature.group
 }
 
-location xhtml-docgen "https://download.eclipse.org/capella/addons/xhtmldocgen/updates/nightly/master/" {
+location xhtml-docgen "https://download.eclipse.org/capella/addons/xhtmldocgen/updates/releases/2026.12.0/" {
 	 org.polarsys.capella.docgen.feature.source.feature.group lazy
 	 org.polarsys.capella.docgen.configuration.feature.source.feature.group lazy
 }
@@ -200,7 +200,6 @@ location Orbit-2026-12 "https://download.eclipse.org/tools/orbit/simrel/orbit-ag
 	bcpg [1.87.0,2.0.0)
 	bcpkix [1.87.0,2.0.0)
 	bcutil [1.87.0,2.0.0)
-	ca.odell.glazedlists [1.12.0,2.0.0)
 	org.mortbay.jasper.mortbay-apache-el [9.0.119,10.0.0)
 	org.mortbay.jasper.mortbay-apache-jsp [9.0.119,10.0.0)
 }
