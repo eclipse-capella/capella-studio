@@ -127,7 +127,7 @@ spec:
 		stage('Perform Sonar analysis') {
 			environment {
 			    PROJECT_NAME = 'capella-studio'
-			    SONAR_TOKEN = credentials('sonar-token-capella-studio')
+			    SONAR_TOKEN = credentials('sonarcloud-token-capella-studio.')
 			    SONAR_PROJECT_KEY = 'eclipse-capella_capella-studio'
 			}
 			steps {
