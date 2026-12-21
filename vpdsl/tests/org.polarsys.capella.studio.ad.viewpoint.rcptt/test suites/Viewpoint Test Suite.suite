@@ -11,7 +11,7 @@ Save-Time: 8/22/16 5:36 PM
 Content-Type: text/testcase
 Entry-Name: testcase-items
 
-_ZNVScGVbEeafoPkljqA9vA	// kind: 'test' name: 'Capella Scurity Viewpoint' path: '../test cases/viewpoint/Capella Scurity Viewpoint.test'
+_ZNVScGVbEeafoPkljqA9vA	// kind: 'test' name: 'Capella Security Viewpoint' path: '../test cases/viewpoint/Capella Security Viewpoint.test'
 _1sPnQGVUEeafoPkljqA9vA	// kind: 'test' name: 'generation Vpdesc to Vptext' path: '../test cases/viewpoint/generation Vpdesc to Vptext.test'
 _h6Y4QGVSEeafoPkljqA9vA	// kind: 'test' name: 'EMF Security Viewpoint' path: '../test cases/viewpoint/EMF Security Viewpoint.test'
 
