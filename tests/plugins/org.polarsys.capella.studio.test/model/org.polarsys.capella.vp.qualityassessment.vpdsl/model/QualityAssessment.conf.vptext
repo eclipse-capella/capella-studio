@@ -10,6 +10,9 @@ Configuration QualityAssessment.conf {
 	target "CDO for Capella"
 	project org.polarsys.capella.vp.qualityassessment
 	nsuri "http://www.polarsys.org/capella/QualityAssessment"
+	release {
+		execution environments : "JavaSE-17"
+	}
 	generation {
 		data (
 			Model: true
