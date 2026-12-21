@@ -27,29 +27,29 @@ with [get-window "New Viewpoint DSL Project"] {
     get-button Finish | click
 }
 
-with [get-editor "security4Capella.spec.vptext" | get-text-viewer] {
-    set-caret-pos 10 29
-    key-type Enter
-    key-type "M1+SPACE"
-    key-type Down -times 3
-    key-type Enter
-    type-text " "
-    key-type "M1+SPACE"
-    key-type Enter
-    set-caret-pos 12 20
-    key-type "M1+s"
+// Insert each new aspect before Configuration, independently of generated header length.
+proc newSecurityAspect [val proposal] {
+    with [get-editor "security4Capella.spec.vptext" | get-text-viewer] {
+        key-type "M1+s"
+        set-caret-pos [read-lines "workspace:/org.polarsys.capella.vp.security4capella.vpdsl/model/security4Capella.spec.vptext" | length | minus 1] 1
+        key-type Enter
+        key-type Up
+        show-content-assist
+    }
+    get-window -from "CompletionProposalPopup.createProposalSelector()" | get-table
+        | select $proposal | click -default
 }
-with [get-editor "security4Capella.spec.vptext" | get-text-viewer] {
-    set-caret-pos 12 20
-    key-type F3
-}
+
+// The project wizard already creates and links the Data aspect.
 get-view "Project Explorer" | get-tree | select "project.tmp/capella/data" | double-click
 with [get-editor data | get-text-viewer] {
     set-caret-pos 11 16
     key-type "M1+a"
     key-type "M1+c"
 }
-get-tab-folder -index 2 | get-tab-item "security4Capella.data.vptext" | click
+get-editor data | close
+get-view "Project Explorer" | get-tree
+    | select "org.polarsys.capella.vp.security4capella.vpdsl/model/security4Capella.data.vptext" | double-click
 with [get-editor "security4Capella.data.vptext" | get-text-viewer] {
     set-caret-pos 11 2
     key-type "M1+a"
@@ -57,7 +57,6 @@ with [get-editor "security4Capella.data.vptext" | get-text-viewer] {
     key-type "M1+s"
 }
 wait -ms 1000
-get-editor data | close
 with [get-view Outline | get-tree] {
     get-item "security4Capella.data/security4Capella.data" | get-property caption | equals "security4Capella.data" 
         | verify-true
@@ -72,22 +71,18 @@ with [get-editor "security4Capella.vpdesc" | get-tree] {
         | get-property childCount | equals 6 | verify-true
 }
 get-editor "security4Capella.vpdesc" | close
-get-tab-folder -index 2 | get-tab-item "security4Capella.spec.vptext" | click
-with [get-editor "security4Capella.spec.vptext" | get-text-viewer] {
-    set-caret-pos 12 31
-    key-type Enter
-    key-type "M1+SPACE"
-    key-type Down -times 6
-    key-type Enter
-}
+get-editor "security4Capella.spec.vptext" | click
+newSecurityAspect "UI - New User Interface"
 
 get-window "Viewpoint UI File Creation Wizard" | get-button Finish | click
 with [get-editor "security4Capella.ui.vptext" | get-text-viewer] {
-    set-caret-pos 10 5
-    key-type "M1+SPACE"
-    key-type Down -times 2
+    set-caret-pos [read-lines "workspace:/org.polarsys.capella.vp.security4capella.vpdsl/model/security4Capella.ui.vptext" | length] 1
     key-type Enter
+    key-type Up
+    show-content-assist
 }
+get-window -from "CompletionProposalPopup.createProposalSelector()" | get-table
+    | select "UI - Generate User Interface for all classes" | click -default
 get-button "Save All (M1+M2+S)" | click
 with [get-view Outline | get-tree] {
     get-item "security4Capella.ui/security4Capella.ui" | get-property caption | equals "security4Capella.ui" 
@@ -104,13 +99,7 @@ with [get-editor "security4Capella.vpdesc" | get-tree] {
 }
 get-editor "security4Capella.vpdesc" | close
 get-editor "security4Capella.ui.vptext" | close
-with [get-editor "security4Capella.spec.vptext" | get-text-viewer] {
-    set-caret-pos 13 27
-    key-type Enter
-    key-type "M1+SPACE"
-    key-type Down -times 5
-    key-type Enter
-}
+newSecurityAspect "Diagrams - New Diagrams"
 get-window "Viewpoint Diagram File Creation Wizard" | get-button Finish | click
 get-view "Project Explorer" | get-tree | select "project.tmp/capella/diagram" | double-click
 with [get-editor diagram | get-text-viewer] {
@@ -118,7 +107,7 @@ with [get-editor diagram | get-text-viewer] {
     key-type "M1+a"
     key-type "M1+c"
 }
-get-tab-folder -index 2 | get-tab-item "security4Capella.diagram.vptext" | click
+get-editor "security4Capella.diagram.vptext" | click
 with [get-editor "security4Capella.diagram.vptext" | get-text-viewer] {
     key-type "M1+a"
     key-type "M1+v"
@@ -144,47 +133,32 @@ with [get-editor "security4Capella.diagram.vptext"] {
     close
 }
 get-editor "security4Capella.data.vptext" | close
-with [get-editor "security4Capella.spec.vptext" | get-text-viewer] {
-    key-type Enter
-    key-type "M1+SPACE"
-    key-type Down -times 4
-    key-type Enter
-}
+newSecurityAspect "Activity Explorer - New Activity Explorer"
 get-window "Viewpoint Activity Explorer File Creation Wizard" | get-button Finish | click
 get-view "Project Explorer" | get-tree | select "project.tmp/capella/activityexplorer" | double-click
 with [get-editor activityexplorer | get-text-viewer] {
     key-type "M1+a"
     key-type "M1+c"
 }
-get-tab-folder -index 2 | get-tab-item "security4Capella.activityexplorer.vptext" | click
+get-editor "security4Capella.activityexplorer.vptext" | click
 with [get-editor "security4Capella.activityexplorer.vptext" | get-text-viewer] {
     key-type "M1+a"
     key-type "M1+v"
     key-type "M1+s"
 }
-get-tab-folder -index 2 | get-tab-item "*security4Capella.spec.vptext" | click
+get-editor "security4Capella.spec.vptext" | click
 get-button "Save All (M1+M2+S)" | click
 get-editor activityexplorer | close
 get-editor "security4Capella.activityexplorer.vptext" | close
 
-with [get-editor "security4Capella.spec.vptext" | get-text-viewer] {
-    set-caret-pos 14 38
-    set-caret-pos 15 56
-    key-type Enter
-    key-type "M1+SPACE"
-    key-type Down -times 3
-    key-type Enter
-}
+newSecurityAspect "Services - New Services"
 get-window "Viewpoint Services File Creation Wizard" | get-button Finish | click
 get-view "Project Explorer" | get-tree | select "project.tmp/capella/services" | double-click
 with [get-editor services | get-text-viewer] {
     key-type "M1+a"
     key-type "M1+c"
 }
-with [get-tab-folder -index 2] {
-    get-tab-item "*security4Capella.spec.vptext" | click
-    get-tab-item "security4Capella.services.vptext" | click
-}
+get-editor "security4Capella.services.vptext" | click
 with [get-editor "security4Capella.services.vptext" | get-text-viewer] {
     key-type "M1+a"
     key-type "M1+v"
@@ -196,13 +170,7 @@ with [get-editor "security4Capella.services.vptext"] {
     click
     close
 }
-with [get-editor "security4Capella.spec.vptext" | get-text-viewer] {
-	set-caret-pos 16 39
-    key-type Enter
-    key-type "M1+SPACE"
-    key-type Down -times 2
-    key-type Enter
-}
+newSecurityAspect "Build - New Build"
 get-window "Viewpoint Build File Creation Wizard" | get-button Finish | click
 get-button "Save All (M1+M2+S)" | click
 with [get-view "Project Explorer" | get-tree] {
