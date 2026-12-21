@@ -36,6 +36,9 @@ location Eclipse-2025-09 "https://download.eclipse.org/releases/2025-09/" {
 	junit-platform-suite-api [1.13.4,1.13.4]
 	junit-platform-suite-commons [1.13.4,1.13.4]
 	junit-platform-suite-engine [1.13.4,1.13.4]
+
+	// Needed by the generated CDO model in the Studio test runtime.
+	org.eclipse.emf.cdo lazy
 }
 
 location kitalpha-sdk "https://download.eclipse.org/kitalpha/updates/releases/sdk/7.1.0/" {

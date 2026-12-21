@@ -18,7 +18,8 @@ Require-Bundle: org.eclipse.ui,
  org.polarsys.capella.test.framework,
  org.polarsys.kitalpha.ad.viewpoint.dsl.generation.launcher,
  org.polarsys.kitalpha.ad.viewpoint.dsl.services.action;bundle-version="6.0.0",
- org.eclipse.pde.core
+ org.eclipse.pde.core,
+ org.eclipse.emf.cdo
 Bundle-RequiredExecutionEnvironment: JavaSE-17
 Bundle-ActivationPolicy: lazy
 Bundle-Localization: plugin

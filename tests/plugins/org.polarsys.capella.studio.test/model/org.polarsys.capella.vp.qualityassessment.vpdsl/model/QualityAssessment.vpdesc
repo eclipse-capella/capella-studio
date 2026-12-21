@@ -92,6 +92,7 @@
   <VP_Aspects xsi:type="vpconf:Configuration" name="QualityAssessment.conf">
     <vpConfigurationElements xsi:type="vpconf:TargetApplication" type="CDO for Capella"/>
     <vpConfigurationElements xsi:type="vpconf:GenerationConfiguration" projectName="org.polarsys.capella.vp.qualityassessment" nsuri="http://www.polarsys.org/capella/QualityAssessment"/>
+    <vpConfigurationElements xsi:type="vpconf:Release" requiredExecutionEnvironment="JavaSE-17"/>
     <vpConfigurationElements xsi:type="vpconf:Generation">
       <ownedDataGenerationConf/>
       <ownedExtensionGenConf xsi:type="configuration:DiagramGenerationConfiguration" overwriteVSM="true"/>
