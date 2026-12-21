@@ -21,19 +21,39 @@ Test generation of vpdesc from vptext
 Content-Type: text/ecl
 Entry-Name: .content
 
+// This test covers generation from a consistent .vpdesc fixture, not Xtext's asynchronous
+// removal of reuse registrations. Studio 7.0 and 2026.12 can both see a stale .conf
+// registration after deletion: reverse generation serializes Data before recreating Configuration.
+// Remove just those two fixture registrations explicitly; still delete and regenerate all 11 sources.
+proc unregisterConfiguration [val project] [val filename] {
+    let [val manifest [format "workspace:/%s/plugin.xml" $project]] {
+        let [val registration [format "@point='org.polarsys.kitalpha.resourcereuse.resources' and count(resource)=1 and resource[@path='/%s/model/%s']" $project $filename]] {
+            read-xml-file $manifest [format "/plugin/extension[%s]" $registration] | length | equals 1 | verify-true
+            tree-node -name "plugin" -children [read-xml-file $manifest [format "/plugin/*[not(self::extension and %s)]" $registration]]
+                | write-xml-file $manifest
+            read-xml-file $manifest [format "/plugin/extension[%s]" $registration] | length | equals 0 | verify-true
+        }
+    }
+}
+
 get-view "Project Explorer" | get-tree | get-item "org.polarsys.kitalpha.vp.security.vpdsl/model" 
     | get-property childCount | equals 4 | verify-true
-with [get-view "Project Explorer" | get-tree] {
-    select "org.polarsys.kitalpha.vp.security.vpdsl/model/security.conf.vptext" "org.polarsys.kitalpha.vp.security.vpdsl/model/security.data.vptext" "org.polarsys.kitalpha.vp.security.vpdsl/model/security.spec.vptext"
-    key-type Del
-}
-get-window "Delete Resources" | get-button OK | click
 
-with [get-view "Project Explorer" | get-tree] {
-    select "org.polarsys.capella.vp.security4capella.vpdsl/model/security4Capella.ui.vptext" "org.polarsys.capella.vp.security4capella.vpdsl/model/security4Capella.spec.vptext" "org.polarsys.capella.vp.security4capella.vpdsl/model/security4Capella.services.vptext" "org.polarsys.capella.vp.security4capella.vpdsl/model/security4Capella.diagram.vptext" "org.polarsys.capella.vp.security4capella.vpdsl/model/security4Capella.data.vptext" "org.polarsys.capella.vp.security4capella.vpdsl/model/security4Capella.conf.vptext" "org.polarsys.capella.vp.security4capella.vpdsl/model/security4Capella.build.vptext" "org.polarsys.capella.vp.security4capella.vpdsl/model/security4Capella.activityexplorer.vptext"
-    key-type Del
-}
-get-window "Delete Resources" | get-button OK | click
+unregisterConfiguration "org.polarsys.kitalpha.vp.security.vpdsl" "security.conf.vptext"
+unregisterConfiguration "org.polarsys.capella.vp.security4capella.vpdsl" "security4Capella.conf.vptext"
+
+delete-file "workspace:/org.polarsys.kitalpha.vp.security.vpdsl/model/security.conf.vptext"
+delete-file "workspace:/org.polarsys.kitalpha.vp.security.vpdsl/model/security.data.vptext"
+delete-file "workspace:/org.polarsys.kitalpha.vp.security.vpdsl/model/security.spec.vptext"
+
+delete-file "workspace:/org.polarsys.capella.vp.security4capella.vpdsl/model/security4Capella.ui.vptext"
+delete-file "workspace:/org.polarsys.capella.vp.security4capella.vpdsl/model/security4Capella.spec.vptext"
+delete-file "workspace:/org.polarsys.capella.vp.security4capella.vpdsl/model/security4Capella.services.vptext"
+delete-file "workspace:/org.polarsys.capella.vp.security4capella.vpdsl/model/security4Capella.diagram.vptext"
+delete-file "workspace:/org.polarsys.capella.vp.security4capella.vpdsl/model/security4Capella.data.vptext"
+delete-file "workspace:/org.polarsys.capella.vp.security4capella.vpdsl/model/security4Capella.conf.vptext"
+delete-file "workspace:/org.polarsys.capella.vp.security4capella.vpdsl/model/security4Capella.build.vptext"
+delete-file "workspace:/org.polarsys.capella.vp.security4capella.vpdsl/model/security4Capella.activityexplorer.vptext"
 
 get-view "Project Explorer" | get-tree | get-item "org.polarsys.kitalpha.vp.security.vpdsl/model" 
     | get-property childCount | equals 1 | verify-true
