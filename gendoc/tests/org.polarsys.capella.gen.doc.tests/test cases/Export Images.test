@@ -13,7 +13,7 @@ Testcase-Type: ecl
 Content-Type: text/plain
 Entry-Name: .description
 
-Test if export images found in the description of element
+Verify that the exported diagram page references the generated image.
 ------=_.description-216f885c-d591-38ce-8ea2-e4f8cb4d6ffa--
 ------=_.content-0a7243a0-75d3-3d5f-9791-539de0e5b7ac
 Content-Type: text/ecl
@@ -32,7 +32,17 @@ wait 1000
 
 get-view "Project Explorer" | get-tree | select capellastudio | get-menu Refresh | click
 
-get-view "Project Explorer" | get-tree | select "capellastudio/doc/output/index.html" | double-click
+// Check the generated output without invoking the platform's HTML opener.
+get-file "workspace:/capellastudio/doc/output/index.html" | get exists | verify-true
+let [val page "e8d7a73a93e448b79971e99e92fcb73c"] [val image "_n34GMLi0EeeHCbWopDaLhg.jpg"] {
+    get-file [format "workspace:/capellastudio/doc/output/capellastudio/%s/%s" $page $image] | get exists | verify-true
+    get-view "Project Explorer" | get-tree
+        | select [format "capellastudio/doc/output/capellastudio/%s.html" $page]
+        | get-menu "Open With/Plain Text Editor" | click
+    get-editor [format "%s.html" $page] | get-text-viewer | get-property text
+        | contains [format "<img src=\"%s/%s\"" $page $image] | verify-true
+    get-editor [format "%s.html" $page] | close
+}
 get-view "Error Log" | click
 get-view "Error Log" | get-editbox | set-text "org.polarsys.capella.docgen"
 get-view "Error Log" | get-tree | get-property itemCount | equals 0 | verify-true
